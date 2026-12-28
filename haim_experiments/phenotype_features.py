@@ -8,7 +8,7 @@ import yaml
 
 
 DEFINITIONS = os.path.join(os.path.dirname(__file__), '..', 'mimic3benchmark', 'resources',
-                           'icd_9_10_definitions_2.yaml')
+                           'icd_9_10_definitions_ccs.yaml')
 
 
 def benchmark_phenotypes(definitions=DEFINITIONS):
