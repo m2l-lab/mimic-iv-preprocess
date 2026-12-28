@@ -97,12 +97,16 @@ def extract_diagnosis_labels(diagnoses):
 def add_hcup_ccs_2015_groups(diagnoses, definitions):
 
     def_map = {}
-    for dx in definitions:
-        for code in definitions[dx]['codes']:
-            def_map[code] = (dx, definitions[dx]['use_in_benchmark'])
-    
-    diagnoses['HCUP_CCS_2015'] = diagnoses.icd_code.apply(lambda c: def_map[c][0] if c in def_map else None)
-    diagnoses['USE_IN_BENCHMARK'] = diagnoses.icd_code.apply(lambda c: int(def_map[c][1]) if c in def_map else None)
+    for dx, d in definitions.items():
+        for version, key in ((9, 'icd9_codes'), (10, 'icd10_codes')):
+            for code in d[key]:
+                if (version, code) in def_map:
+                    raise ValueError('ICD-{} code {} in {} and {}'.format(version, code, def_map[(version, code)][0], dx))
+                def_map[(version, code)] = (dx, d['use_in_benchmark'])
+
+    keys = list(zip(diagnoses.icd_version.astype(int), diagnoses.icd_code))
+    diagnoses['HCUP_CCS_2015'] = [def_map[k][0] if k in def_map else None for k in keys]
+    diagnoses['USE_IN_BENCHMARK'] = [int(def_map[k][1]) if k in def_map else None for k in keys]
     
     return diagnoses
 
