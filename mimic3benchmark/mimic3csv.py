@@ -51,9 +51,9 @@ def read_icustays_table(path):
 def read_icd_diagnoses_table(path):
 
     codes = pd.read_csv(f'{path}/d_icd_diagnoses.csv', dtype={'icd_code': str})
-    codes = codes[['icd_code', 'long_title']]
+    codes = codes[['icd_code', 'icd_version', 'long_title']]
     diagnoses = pd.read_csv(f'{path}/diagnoses_icd.csv', dtype={'icd_code': str})
-    diagnoses = diagnoses.merge(codes, how='inner', left_on='icd_code', right_on='icd_code')
+    diagnoses = diagnoses.merge(codes, how='inner', on=['icd_code', 'icd_version'])
     diagnoses[['subject_id', 'hadm_id', 'seq_num']] = diagnoses[['subject_id', 'hadm_id', 'seq_num']].astype(int)
     return diagnoses
 
@@ -70,13 +70,13 @@ def read_events_table_by_row(mimic3_path, table):
 
 def count_icd_codes(diagnoses, output_path=None):
 
-    codes = diagnoses[['icd_code', 'long_title']].drop_duplicates().set_index('icd_code')
-    codes['COUNT'] = diagnoses.groupby('icd_code')['stay_id'].count()
+    codes = diagnoses[['icd_code', 'icd_version', 'long_title']].drop_duplicates().set_index(['icd_code', 'icd_version'])
+    codes['COUNT'] = diagnoses.groupby(['icd_code', 'icd_version'])['stay_id'].count()
     codes.COUNT = codes.COUNT.fillna(0).astype(int)
     
     codes = codes[codes.COUNT > 0]
     if output_path:
-        codes.to_csv(output_path, index_label='icd_code')
+        codes.to_csv(output_path)
     return codes.sort_values('COUNT', ascending=False).reset_index()
 
     # import pdb; pdb.set_trace()
