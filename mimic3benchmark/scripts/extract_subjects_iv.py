@@ -14,7 +14,7 @@ parser.add_argument('output_path', type=str, help='Directory where per-subject d
 parser.add_argument('--event_tables', '-e', type=str, nargs='+', help='Tables from which to read events.',
                     default=['OUTPUTEVENTS', 'CHARTEVENTS', 'LABEVENTS'])
 parser.add_argument('--phenotype_definitions', '-p', type=str,
-                    default=os.path.join(os.path.dirname(__file__), '../resources/icd_9_10_definitions_2.yaml'),
+                    default=os.path.join(os.path.dirname(__file__), '../resources/icd_9_10_definitions_ccs.yaml'),
                     help='YAML file with phenotype definitions.')
 parser.add_argument('--itemids_file', '-i', type=str,default=os.path.join(os.path.dirname(__file__),'../resources/itemid_to_variable_map.csv'),
                     help='CSV containing list of ITEMIDs to keep.')
