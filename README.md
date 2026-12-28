@@ -12,6 +12,8 @@ Noteworthy changes are:
 - restricting laboratory measurements to only those matching in unit and specimen fluid. However, it is possible that there are lab_ids currently not being considered. 
 - stricter checking of in-house mortality.
 - removed the Glasgow overall score and capillary refill rate as the IDs used in the script could not find any valid measurements in MIMIC-IV 3.1 and they were empty variables.
+- updated ICD code mapping for phenotype prediction and extended with previously missing ICD-10 codes
+- now considers lab values only recorded in "valuenum", as "value" sometimes contains a placeholder, preventing measured values from being lost in the pipeline
 
 Note: the code we adapted contained a spelling error, turning "Glasgow" into "Glascow", which so far remains unfixed 
 ### Installation
