@@ -202,10 +202,8 @@ def clean_fio2(df):
 
 # GLUCOSE, PH: sometimes have ERROR as value
 def clean_lab(df):
-    v = df.value.copy()
-    idx = v.apply(lambda s: type(s) is str and not re.match('^(\d+(\.\d*)?|\.\d+)$', s))
-    v.loc[idx] = np.nan
-    return v.astype(float)
+    num = pd.to_numeric(df.valuenum, errors='coerce')
+    return num.fillna(pd.to_numeric(df.value, errors='coerce'))
 
 
 # O2SAT: small number of 0<x<=1 that should be mapped to 0-100 scale
